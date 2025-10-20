@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ruleta - La Diosa de la Fortuna</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Mesa de Ruleta Europea</h1>
+    </header>
+
+    <main>
+        <div class="roulette-container">
+            <div class="roulette-pointer"></div>
+            <div class="roulette-wheel" id="ruleta-circulo"></div>
+        </div>
+       
+        <button id="boton-girar">Girar</button>
+
+        <section role="region" aria-label="Estado del Juego">
+            <h2>Estado del Juego</h2>
+            <p class="estado-juego" id="estado-juego">Recibiendo apuestas...</p>
+        </section>
+
+        <section role="region" aria-label="Saldo Disponible">
+            <h2>Saldo Disponible</h2>
+            <p class="saldo" id="saldo-disponible">$ 1.000.000</p>
+        </section>
+       
+        <table id="tablero-apuestas">
+            <caption>Coloca tus apuestas aquí</caption>
+        </table>
+
+        <section>
+            <table id="tabla-historial-numeros">
+                <caption><i>Últimos 5 Números Ganadores</i></caption>
+                <thead>
+                    <tr>
+                        <th>Número</th>
+                        <th>Color</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </section>
+       
+        <section class="ultimas-apuestas">
+            <table id="tabla-historial-apuestas">
+                <caption><i>Últimas 5 Transacciones</i></caption>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Monto</th>
+                        <th>Resultado</th>
+                        <th>Variación de Saldo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <div id="modal-apuesta" class="modal hidden">
+        <div class="modal-contenido">
+            <h2 id="modal-titulo-apuesta">Hacer Apuesta</h2>
+            <p>Saldo disponible: <span id="modal-saldo"></span></p>
+            <label for="monto-apuesta">Monto a apostar:</label>
+            <input type="number" id="monto-apuesta" placeholder="Ingrese un monto">
+            <br>
+            <button id="btn-confirmar-apuesta">Aceptar</button>
+            <button id="btn-cancelar-apuesta" class="btn-cancelar">Cancelar</button>
+        </div>
+    </div>
+
+    <div id="modal-resultados" class="modal hidden">
+        <div class="modal-contenido">
+            <h2>Resultados del Giro</h2>
+            <p>El número ganador es: <b id="numero-ganador-modal"></b></p>
+            <h3>Desglose de Apuestas:</h3>
+            <div id="desglose-apuestas-modal"></div>
+            <button id="btn-cerrar-resultados">Aceptar</button>
+        </div>
+    </div>
+
+    <footer>
+        <p><b>Casino Virtual © 2025 - Este sitio web corresponde a un proyecto académico, elaborado con fines exclusivamente educativos.</b></p>
+    </footer>
+
+    <script src="js/ruleta.js"></script>
+</body>
+</html>
